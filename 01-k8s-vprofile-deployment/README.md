@@ -45,15 +45,18 @@ flowchart TD
 
 ### Prerequisites
 - Docker & Docker Compose (for local multi-container testing)
-- Kubernetes cluster (AWS EKS or kOps) with kubectl configured
+- Kubernetes cluster (AWS EKS or kOps) with kubectl configured (see [kops Cluster Setup Guide](./kops-setup.md)) with `kubectl` configured
 - Ingress Controller (e.g., NGINX Ingress Controller or AWS Load Balancer Controller)
 
 ## Deployment Steps
 ### 1. Run Locally with Docker Compose
 ```bash
-docker-compose up -d
+docker compose build
+docker images
+docker compose up -d
+docker ps
 ```
-### 2. Run Kubernetes Cluster and check nodes
+### 2. Create K8s Cluster on AWS and Check nodes
 ```bash
 kubectl get nodes
 ```
